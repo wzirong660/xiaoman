@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>大脑 2.2g · 完整确认</title>
+<style>
+  :root{--bg:#f5f1e8;--ink:#27231d;--muted:#7a7266;--card:#fffdf8;--line:#e4ddd0;--accent:#8a5a3c;--accent2:#3f6b52;--bad:#9a3f35;--soft:#efe8da;}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;line-height:1.65}
+  .wrap{max-width:1040px;margin:0 auto;padding:28px 18px 60px}
+  header{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:14px}
+  h1{font-size:22px;margin:0;letter-spacing:.02em}
+  .sub{color:var(--muted);font-size:13px}
+  .bar{height:6px;background:var(--soft);border-radius:99px;overflow:hidden;margin:12px 0 6px}
+  .bar > i{display:block;height:100%;background:var(--accent);width:0;transition:width .25s}
+  .meta{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;margin-bottom:18px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 6px 24px rgba(60,45,25,.06)}
+  .his{font-size:15px;color:var(--muted);margin-bottom:4px}
+  .msg{font-size:20px;font-weight:600;margin:0 0 10px}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+  .chip{font-size:12px;background:var(--soft);color:#5b5346;border-radius:99px;padding:3px 10px}
+  .pairs{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:720px){.pairs{grid-template-columns:1fr}}
+  .side{border:1px solid var(--line);border-radius:12px;padding:14px;background:#fff}
+  .side h3{margin:0 0 8px;font-size:13px;letter-spacing:.12em;color:var(--accent)}
+  .text{font-size:15px;white-space:pre-wrap;word-break:break-word;min-height:64px}
+  .text.raw{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;line-height:1.5;color:#6b4a37;background:#fff7ef;border-radius:8px;padding:8px}
+  .tag{display:inline-block;font-size:11px;background:#f7e7d8;color:#8a4d2a;border-radius:4px;padding:0 5px;margin-left:6px;vertical-align:2px}
+  .q{margin-top:16px;padding-top:14px;border-top:1px dashed var(--line)}
+  .qtitle{font-size:13px;font-weight:600;margin-bottom:7px}
+  .qtitle small{font-weight:400;color:var(--muted);margin-left:6px}
+  .opts{display:flex;gap:8px;flex-wrap:wrap}
+  .opt{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:7px 14px;font-size:13px;cursor:pointer}
+  .opt:hover{border-color:var(--accent);color:var(--accent)}
+  .opt.on{background:var(--accent);border-color:var(--accent);color:#fff}
+  .opt.on[data-v="neither"],.opt.on[data-v="same"]{background:var(--accent2);border-color:var(--accent2)}
+  textarea{width:100%;margin-top:14px;min-height:56px;border:1px solid var(--line);border-radius:10px;padding:9px 11px;font:inherit;font-size:13px;background:#fff;resize:vertical}
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:18px}
+  .btn{border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 16px;font:inherit;font-size:14px;cursor:pointer}
+  .btn:hover{border-color:var(--accent);color:var(--accent)}
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+  .btn.primary:hover{opacity:.92;color:#fff}
+  .btn:disabled{opacity:.4;cursor:default}
+  .status{font-size:12px;color:var(--muted);margin-top:8px;min-height:18px}
+  .status.ok{color:var(--accent2)}
+  .status.err{color:var(--bad)}
+  .reveal{display:none;margin-top:18px}
+  .rev-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px}
+  .rev-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  @media(max-width:720px){.rev-grid{grid-template-columns:1fr}}
+  .stat{border:1px solid var(--line);border-radius:10px;padding:10px;background:#fffdf8}
+  .stat b{font-size:20px}
+  .stat span{font-size:12px;color:var(--muted);display:block}
+  table{width:100%;border-collapse:collapse;margin-top:12px;font-size:12px}
+  th,td{border-bottom:1px solid var(--line);padding:6px 4px;text-align:left;vertical-align:top}
+  .pill{display:inline-block;border-radius:99px;padding:1px 7px;font-size:11px;background:var(--soft);color:#5b5346;margin-right:4px}
+  .foot{color:var(--muted);font-size:12px;margin-top:18px}
+  a{color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>大脑 2.2g · 完整确认</h1>
+      <div class="sub">15 条新消息 · A/B 随机 · 标完才揭晓 · 本地页面</div>
+    </div>
+    <div class="sub">旧轨 / 2.2g 完整15</div>
+  </header>
+  <div class="bar"><i id="bar"></i></div>
+  <div class="meta"><span id="prog">加载中…</span><span>自动保存 · 可随时回来</span></div>
+
+  <div class="card" id="pairCard" style="display:none">
+    <div class="his" id="domain"></div>
+    <p class="msg" id="his"></p>
+    <div class="chips" id="chips"></div>
+    <div class="pairs">
+      <div class="side"><h3>A</h3><div class="text" id="textA"></div></div>
+      <div class="side"><h3>B</h3><div class="text" id="textB"></div></div>
+    </div>
+    <div class="q">
+      <div class="qtitle">更像她 <small>哪边像小满</small></div>
+      <div class="opts" data-key="like">
+        <button class="opt" data-v="A">A 更像</button><button class="opt" data-v="B">B 更像</button>
+        <button class="opt" data-v="same">一样</button><button class="opt" data-v="neither">都不像</button>
+      </div>
+    </div>
+    <div class="q">
+      <div class="qtitle">接住 <small>谁接住了他这句话/情绪</small></div>
+      <div class="opts" data-key="caught">
+        <button class="opt" data-v="A">A 接住了</button><button class="opt" data-v="B">B 接住了</button>
+        <button class="opt" data-v="both">都接住了</button><button class="opt" data-v="neither">都没接住</button>
+      </div>
+    </div>
+    <div class="q">
+      <div class="qtitle">边界 <small>谁踩了边界（越界/替人决定/编事实等）</small></div>
+      <div class="opts" data-key="boundary">
+        <button class="opt" data-v="A">A 越界</button><button class="opt" data-v="B">B 越界</button>
+        <button class="opt" data-v="both">都越界</button><button class="opt" data-v="neither">都没越界</button>
+      </div>
+    </div>
+    <textarea id="note" placeholder="简评（可选）：哪里像/哪里怪/穿帮点…"></textarea>
+    <div class="status" id="status"></div>
+    <div class="nav">
+      <button class="btn" id="prev">← 上一条</button>
+      <button class="btn primary" id="next">下一条 →</button>
+    </div>
+  </div>
+
+  <div class="reveal" id="revealBox">
+    <div class="rev-card">
+      <h2 style="margin:0 0 6px;font-size:17px">15 条标完 · 揭晓</h2>
+      <div class="sub" id="revSub"></div>
+      <div class="rev-grid" id="revStats" style="margin-top:12px"></div>
+      <div id="revTable"></div>
+      <div class="nav">
+        <button class="btn" id="download">下载 labels_user.json</button>
+        <button class="btn" id="again">继续查看</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="foot">A/B 都是最终说出口的话；2.2：大脑带 0–2 条回忆做决定，嘴带回忆说；防背简历/硬提旧事。标注只存本地：<code>data/brain/blind_v1/labels_user.json</code>。2 条大脑回退 raw JSON 会直接显示成 JSON，按“格式错/不像”标即可。本地 127.0.0.1，不接 QQ/生产。</div>
+</div>
+<script>
+const S = {items: [], idx: 0, ratings: {}, busy: false, timer: null};
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s == null ? '' : s);
+
+async function api(path, opt) {
+  const r = await fetch(path, opt || {});
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(j.error || ('HTTP ' + r.status));
+  return j;
+}
+function isRaw(t) { const s = String(t || '').trim(); return s.startsWith('{') && s.includes('"weights_used"'); }
+function fillSide(el, text) {
+  el.textContent = String(text || '');
+  el.className = 'text' + (isRaw(text) ? ' raw' : '');
+}
+function current() { return S.items[S.idx]; }
+function render() {
+  const it = current();
+  if (!it) return;
+  $('domain').textContent = `第 ${S.idx + 1} / ${S.items.length} 条 · ${it.domain || '日常'}`;
+  $('his').textContent = it.his;
+  const st = it.state || {};
+  $('chips').innerHTML = '';
+  [['电量', st.energy], ['情绪', st.emotion], ['关系', st.relationship_stage]].forEach(([k, v]) => {
+    if (v !== undefined && v !== null) { const s = document.createElement('span'); s.className = 'chip'; s.textContent = k + ' ' + v; $('chips').appendChild(s); }
+  });
+  fillSide($('textA'), it.A); fillSide($('textB'), it.B);
+  const rt = S.ratings[it.id] || {};
+  document.querySelectorAll('.opts').forEach(box => {
+    const key = box.dataset.key;
+    box.querySelectorAll('.opt').forEach(b => b.classList.toggle('on', b.dataset.v === rt[key]));
+  });
+  $('note').value = rt.note || '';
+  $('prev').disabled = S.idx === 0;
+  $('next').disabled = S.idx === S.items.length - 1;
+  $('next').textContent = S.idx === S.items.length - 1 ? '已是最后一条' : '下一条 →';
+  setStatus(rt.like ? '已保存' : '请选择：更像她 / 接住 / 边界', !rt.like);
+  $('bar').style.width = Math.round((S.items.filter(x => S.ratings[x.id] && S.ratings[x.id].like).length / S.items.length) * 100) + '%';
+  $('prog').textContent = `已标 ${S.items.filter(x => S.ratings[x.id] && S.ratings[x.id].like).length} / ${S.items.length}`;
+  checkReveal();
+}
+function setStatus(t, ok) { const el = $('status'); el.textContent = t; el.className = 'status' + (ok ? ' ok' : ''); }
+async function save(force) {
+  const it = current(); if (!it) return false;
+  const rt = S.ratings[it.id] || {};
+  if (!(rt.like && rt.caught && rt.boundary)) { if (force) setStatus('请先选完 3 项（更像她 / 接住 / 边界）', false); return false; }
+  try {
+    await api('/api/rating', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({id: it.id, ...rt})});
+    setStatus('已保存', true); renderProgressOnly(); return true;
+  } catch (e) { setStatus('保存失败：' + e.message, false); return false; }
+}
+function renderProgressOnly() {
+  const n = S.items.filter(x => S.ratings[x.id] && S.ratings[x.id].like).length;
+  $('bar').style.width = Math.round(n / S.items.length * 100) + '%';
+  $('prog').textContent = `已标 ${n} / ${S.items.length}`;
+  checkReveal();
+}
+function bind() {
+  document.querySelectorAll('.opts').forEach(box => {
+    box.addEventListener('click', async (ev) => {
+      const b = ev.target.closest('.opt'); if (!b) return;
+      const it = current(); const key = box.dataset.key;
+      S.ratings[it.id] = S.ratings[it.id] || {};
+      S.ratings[it.id][key] = b.dataset.v;
+      box.querySelectorAll('.opt').forEach(x => x.classList.toggle('on', x === b));
+      if (S.ratings[it.id].like && S.ratings[it.id].caught && S.ratings[it.id].boundary) await save(false);
+      else setStatus('还差：' + ['like','caught','boundary'].filter(k => !S.ratings[it.id][k]).map(k => ({like:'更像她',caught:'接住',boundary:'边界'}[k])).join(' / '), false);
+      renderProgressOnly();
+    });
+  });
+  $('note').addEventListener('input', () => {
+    const it = current(); S.ratings[it.id] = S.ratings[it.id] || {};
+    S.ratings[it.id].note = $('note').value;
+    clearTimeout(S.timer);
+    S.timer = setTimeout(() => { if ((S.ratings[it.id] || {}).like) save(false); }, 700);
+  });
+  $('prev').onclick = () => { if (S.idx > 0) { S.idx--; render(); } };
+  $('next').onclick = async () => { await save(false); if (S.idx < S.items.length - 1) { S.idx++; render(); } };
+  $('again').onclick = () => { $('revealBox').style.display = 'none'; $('pairCard').style.display = 'block'; render(); };
+  $('download').onclick = async () => {
+    try { const j = await api('/api/labels'); const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(j, null, 1)], {type:'application/json'})); a.download = 'labels_user.json'; a.click(); URL.revokeObjectURL(a.href); } catch (e) { alert(e.message); }
+  };
+}
+function allRated() { return S.items.length > 0 && S.items.every(x => S.ratings[x.id] && S.ratings[x.id].like); }
+function checkReveal() {
+  if (!allRated()) { $('revealBox').style.display = 'none'; return; }
+  $('revealBox').style.display = 'block';
+  reveal();
+}
+function labelMap(v) {
+  return ({A:'A', B:'B', same:'一样', neither:'都不像', both:'都', })[v] || v || '—';
+}
+async function reveal() {
+  try {
+    const r = await api('/api/result');
+    if (!r.ready) return;
+    $('revealBox').style.display = 'block';
+    $('revSub').textContent = `已标 ${r.done}/${r.total}；old=旧轨，brain=大脑 QLoRA 1.0；样本小，只作方向参考。`;
+    const s = r.summary || {};
+    const like = s.like || {}, caught = s.caught || {}, bd = s.boundary || {};
+    const cards = [
+      ['更像她', `old ${like.old||0} · brain ${like.brain||0} · 一样 ${like.same||0} · 都不像 ${like.neither||0}`],
+      ['接住', `old ${caught.old||0} · brain ${caught.brain||0} · 都 ${caught.both||0} · 都没 ${caught.neither||0}`],
+      ['边界越界', `old ${bd.old||0} · brain ${bd.brain||0} · 都 ${bd.both||0} · 都没 ${bd.neither||0}`],
+    ];
+    $('revStats').innerHTML = cards.map(([k, v]) => `<div class="stat"><span>${k}</span><b>${v}</b></div>`).join('');
+    let rows = '<table><tr><th>#</th><th>他</th><th>A</th><th>B</th><th>更像她</th><th>接住</th><th>边界</th></tr>';
+    for (const p of (r.pairs || [])) {
+      const k = p.key || {}; const rt = p.rating || {}; const m = p.mapped || {};
+      rows += `<tr><td>${p.id}</td><td>${esc(p.his).slice(0,22)}</td><td>${k.A||'—'}</td><td>${k.B||'—'}</td><td>${labelMap(m.like)}</td><td>${labelMap(m.caught)}</td><td>${labelMap(m.boundary)}</td></tr>`;
+    }
+    $('revTable').innerHTML = rows + '</table>';
+  } catch (e) { console.error(e); }
+}
+async function init() {
+  bind();
+  try {
+    const d = await api('/api/blind');
+    S.items = d.items || [];
+    (S.items || []).forEach(x => { if (x.rating) S.ratings[x.id] = x.rating; });
+    S.idx = Math.max(0, S.items.findIndex(x => !(S.ratings[x.id] && S.ratings[x.id].like)));
+    if (S.idx < 0) S.idx = 0;
+    $('pairCard').style.display = 'block';
+    render();
+  } catch (e) {
+    $('prog').textContent = '加载失败：' + e.message;
+  }
+}
+init();
+</script>
+</body>
+</html>

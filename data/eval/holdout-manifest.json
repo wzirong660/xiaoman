@@ -1,0 +1,16 @@
+{
+ "when": "2026-12-11 03:54:04",
+ "note": "留出数据不入库；这里只记录行数与 sha256，用于复查 ID 交集/短语重叠",
+ "files": {
+  "humanlike-holdout-v1-naturalconv.jsonl": {
+   "rows": 174,
+   "bytes": 338543,
+   "sha256": "f7966fee47fd2f0873c63731c032d45fb5c4655d361886bd4ccb27b55bfbf69e"
+  },
+  "humanlike-holdout-v1-dulemon.jsonl": {
+   "rows": 144,
+   "bytes": 214799,
+   "sha256": "0e591115413998aaaece019941128b8396e847c56d686a9c5eb973fc5a314f08"
+  }
+ }
+}

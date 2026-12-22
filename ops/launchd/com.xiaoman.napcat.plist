@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>EnvironmentVariables</key>
+	<dict>
+		<key>NAPCAT_DISABLE_MULTI_PROCESS</key>
+		<string>1</string>
+		<key>PATH</key>
+		<string>/Users/gugugaga/.local/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+	</dict>
+	<key>KeepAlive</key>
+	<true/>
+	<key>Label</key>
+	<string>com.xiaoman.napcat</string>
+	<key>LimitLoadToSessionType</key>
+	<string>Aqua</string>
+	<key>ProgramArguments</key>
+	<array>
+		<string>/Users/gugugaga/dafeiyu/QQNapCat/QQ.app/Contents/MacOS/QQ</string>
+		<string>--no-sandbox</string>
+		<string>-q</string>
+		<string><机器人号></string>
+	</array>
+	<key>RunAtLoad</key>
+	<true/>
+	<key>StandardErrorPath</key>
+	<string>/Users/gugugaga/dafeiyu/run/napcat.log</string>
+	<key>StandardOutPath</key>
+	<string>/Users/gugugaga/dafeiyu/run/napcat.log</string>
+	<key>ThrottleInterval</key>
+	<integer>30</integer>
+	<key>WorkingDirectory</key>
+	<string>/Users/gugugaga/dafeiyu</string>
+</dict>
+</plist>

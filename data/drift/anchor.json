@@ -1,0 +1,406 @@
+{
+ "version": "v3.1",
+ "updated": "2026-12-21 16:34:57",
+ "note": "V3 反问“不是X吗”=确认X 的短规则；配合 _correction_fix；V4 上下文/餐时段属 canary 守卫",
+ "files": {
+  "persona-v2.md": "c520968dfd04a55f54e919aebb9205058670ed1e85cdf41d233676d70800f730",
+  "domain/prompt.py": "8b38c30780dbff4b20e3e765857743eaf8548a769599d506eb9bcb53b24604af",
+  "data/legacy-sandbox/golden-baseline.json": "631b04fc07834242a01a2ba2a1dd02eb53fd0d2fe69ab64021f7e26ca4a20489",
+  "logs/eval/judge-baseline.json": "1d31a7ca19d90a8df7c8d1cc0941e8fd9ec72b72555273d274f4048110befaaa",
+  "docs/00-项目章程.md": "8f10e8eba3b610541befd74b5bdece40c233f533503d98d8ce8c714fc5d9d5ae"
+ },
+ "history": [
+  {
+   "when": "2026-12-11 03:51:26",
+   "reason": "身份披露规则：被问不撒谎、不主动说破（XIAOMAN_DISCLOSURE=off 可关）",
+   "changed": [
+    "domain/prompt.py"
+   ]
+  },
+  {
+   "when": "2026-12-11 03:51:29",
+   "reason": "身份披露规则（补 os import）",
+   "changed": [
+    "domain/prompt.py"
+   ]
+  },
+  {
+   "when": "2026-12-11 04:03:33",
+   "reason": "主动频率 2 次/天 + 少提问规则",
+   "changed": []
+  },
+  {
+   "when": "2026-12-11 04:07:52",
+   "reason": "深聊模式 + 评价反馈持久化",
+   "changed": [
+    "domain/prompt.py"
+   ]
+  },
+  {
+   "when": "2026-12-11 04:12:41",
+   "reason": "睡前主动一声（快睡了提示 + plan_bedtime）",
+   "changed": [
+    "domain/prompt.py"
+   ]
+  },
+  {
+   "when": "2026-12-11 04:13:34",
+   "reason": "睡前主动一声（修空白）",
+   "changed": [
+    "domain/prompt.py"
+   ]
+  },
+  {
+   "when": "2026-12-11 04:29:17",
+   "reason": "私人档案特调层（仅 env 显式加载，默认干净版）",
+   "changed": [
+    "domain/prompt.py"
+   ]
+  },
+  {
+   "when": "2026-12-11 04:43:22",
+   "reason": "口语化提示（默认开，XIAOMAN_COLLOQUIAL=0 可关）",
+   "changed": [
+    "domain/prompt.py"
+   ]
+  },
+  {
+   "when": "2026-12-11 14:31:54",
+   "reason": "口语 2.0（按人类语料校准）",
+   "changed": [
+    "domain/prompt.py"
+   ]
+  },
+  {
+   "when": "2026-12-11 14:52:24",
+   "reason": "底色·吐字（价值观落到选词）",
+   "changed": [
+    "domain/prompt.py"
+   ]
+  },
+  {
+   "when": "2026-12-11 14:54:27",
+   "reason": "她的立场（价值观结构第一步）",
+   "changed": [
+    "domain/prompt.py"
+   ]
+  },
+  {
+   "when": "2026-12-11 15:04:55",
+   "reason": "立场一致性 + 例子去油画化",
+   "changed": [
+    "domain/prompt.py"
+   ]
+  },
+  {
+   "when": "2026-12-11 16:51:50",
+   "reason": "盲选结论：不硬塞生活细节",
+   "changed": [
+    "domain/prompt.py"
+   ]
+  },
+  {
+   "when": "2026-12-11 17:26:00",
+   "reason": "聊天连续性：忙/离开说明，回来接旧话题",
+   "changed": [
+    "domain/prompt.py"
+   ]
+  },
+  {
+   "when": "2026-12-11 22:22:03",
+   "reason": "现代聊天校准（B 语料权重）",
+   "changed": [
+    "domain/prompt.py"
+   ]
+  },
+  {
+   "when": "2026-12-11 22:28:33",
+   "reason": "冷感修正：现代校准关、回法示例开",
+   "changed": [
+    "domain/prompt.py"
+   ]
+  },
+  {
+   "when": "2026-12-12 01:15:29",
+   "reason": "接话别解释上一句",
+   "changed": [
+    "domain/prompt.py"
+   ]
+  },
+  {
+   "when": "2026-12-12 01:23:04",
+   "reason": "AI 模式：先答/短应声不硬接",
+   "changed": [
+    "domain/prompt.py"
+   ]
+  },
+  {
+   "when": "2026-12-12 02:32:57",
+   "reason": "权重测试板实际生成 expression_mode",
+   "changed": [
+    "domain/prompt.py"
+   ]
+  },
+  {
+   "when": "2026-12-12 03:11:02",
+   "reason": "深话题立场分支 deep_stance",
+   "changed": [
+    "domain/prompt.py"
+   ]
+  },
+  {
+   "when": "2026-12-14 16:26:15",
+   "reason": "她自己的时间线 her_action",
+   "changed": [
+    "domain/prompt.py"
+   ]
+  },
+  {
+   "when": "2026-12-14 16:29:40",
+   "reason": "她的小事落库 ownlife_days",
+   "changed": [
+    "domain/prompt.py"
+   ]
+  },
+  {
+   "when": "2026-12-14 16:36:44",
+   "reason": "threads 冷却 + direct 轻量守卫",
+   "changed": [
+    "domain/prompt.py"
+   ]
+  },
+  {
+   "when": "2026-12-14 16:42:09",
+   "reason": "她的人生故事库 30 条",
+   "changed": [
+    "domain/prompt.py"
+   ]
+  },
+  {
+   "when": "2026-12-14 17:43:54",
+   "reason": "生活实感 此刻来自 day_plan",
+   "changed": [
+    "domain/prompt.py"
+   ]
+  },
+  {
+   "when": "2026-12-14 17:48:54",
+   "reason": "当天心情/客观事件 day_plan mood events",
+   "changed": [
+    "domain/prompt.py"
+   ]
+  },
+  {
+   "when": "2026-12-14 18:16:22",
+   "reason": "深话题融合 + 别答题",
+   "changed": [
+    "domain/prompt.py"
+   ]
+  },
+  {
+   "when": "2026-12-14 18:32:35",
+   "reason": "合成黄金集/历史清理",
+   "changed": [
+    "data/legacy-sandbox/golden-baseline.json",
+    "logs/eval/judge-baseline.json"
+   ]
+  },
+  {
+   "when": "2026-12-15 15:06:08",
+   "reason": "早上聊天异常：主动消息不搬旧历史/晚上事件；上课时间不说刚下课",
+   "changed": [
+    "domain/prompt.py"
+   ]
+  },
+  {
+   "when": "2026-12-15 20:15:43",
+   "reason": "话题不结束：6h 线程年龄上限 + 下课后课表纠正",
+   "changed": [
+    "domain/prompt.py"
+   ]
+  },
+  {
+   "when": "2026-12-15 20:19:26",
+   "reason": "早上异常追加：梦只在被问时注入，主动不带梦",
+   "changed": [
+    "domain/prompt.py"
+   ]
+  },
+  {
+   "when": "2026-12-15 20:25:53",
+   "reason": "梦保留不设限；prompt 说清是梦 + clarify 补背景",
+   "changed": [
+    "domain/prompt.py"
+   ]
+  },
+  {
+   "when": "2026-12-15 20:31:08",
+   "reason": "限制改补充：梦7天标注、mood/events恢复、clarify扩充",
+   "changed": [
+    "domain/prompt.py"
+   ]
+  },
+  {
+   "when": "2026-12-15 20:36:47",
+   "reason": "她自己的生活：日终日记 life_days + 提示词注入",
+   "changed": [
+    "domain/prompt.py"
+   ]
+  },
+  {
+   "when": "2026-12-15 20:45:41",
+   "reason": "她真的创作了什么：作品档案/创作手记/心得注入",
+   "changed": [
+    "domain/prompt.py"
+   ]
+  },
+  {
+   "when": "2026-12-15 20:50:49",
+   "reason": "生活不只画画：出门/周围 + 强制周期 + 提示词",
+   "changed": [
+    "domain/prompt.py"
+   ]
+  },
+  {
+   "when": "2026-12-15 20:58:42",
+   "reason": "寒假/游戏/追剧：vacation + home_outings + 假期安排注入",
+   "changed": [
+    "domain/prompt.py"
+   ]
+  },
+  {
+   "when": "2026-12-15 22:50:55",
+   "reason": "她自己找事做：her_wants + 每日 self_pick + 提示词",
+   "changed": [
+    "domain/prompt.py"
+   ]
+  },
+  {
+   "when": "2026-12-15 23:12:08",
+   "reason": "更像大三学生：校园日常/学生时间线/campus 必填",
+   "changed": [
+    "domain/prompt.py"
+   ]
+  },
+  {
+   "when": "2026-12-15 23:23:07",
+   "reason": "系统完善第一轮：真实日期/动机 why+cue+energy/校园任务",
+   "changed": [
+    "domain/prompt.py"
+   ]
+  },
+  {
+   "when": "2026-12-15 23:31:58",
+   "reason": "关系降温与真实精力状态（docs/94 的 1、6）",
+   "changed": [
+    "domain/prompt.py"
+   ]
+  },
+  {
+   "when": "2026-12-16 00:01:21",
+   "reason": "记忆删除/作品状态/长期打算/校园关系（docs/94 的2-5）",
+   "changed": [
+    "domain/prompt.py"
+   ]
+  },
+  {
+   "when": "2026-12-16 00:12:17",
+   "reason": "精选集回归：answer-first + 睡眠建议时间误伤修复",
+   "changed": [
+    "domain/prompt.py"
+   ]
+  },
+  {
+   "when": "2026-12-16 16:39:00",
+   "reason": "今天消息质量：未来日程按时段隐藏/起床时间/时间反馈/主动坏句/重复关心",
+   "changed": [
+    "domain/prompt.py"
+   ]
+  },
+  {
+   "when": "2026-12-16 16:41:54",
+   "reason": "晚上可见今天已发生的事；修静态‘没想死’",
+   "changed": [
+    "domain/prompt.py"
+   ]
+  },
+  {
+   "when": "2026-12-16 16:53:34",
+   "reason": "冗余/冲突审计：修 7 处冲突 + 去 8 处冗余 + 计划一致性",
+   "changed": [
+    "domain/prompt.py"
+   ]
+  },
+  {
+   "when": "2026-12-16 17:21:33",
+   "reason": "自主批次：prompt 瘦身、安全出向分表、memory state 拆分、COMFORT_NUDGE 修正",
+   "changed": [
+    "domain/prompt.py"
+   ]
+  },
+  {
+   "when": "2026-12-16 17:36:40",
+   "reason": "情绪自由/私人版安全降级/今天课表 grounding/COMFORT_NUDGE",
+   "changed": [
+    "domain/prompt.py"
+   ]
+  },
+  {
+   "when": "2026-12-16 18:49:43",
+   "reason": "主观能动性引擎：状态/物品/心情底色→自己决定今天；dayplan/prompt/CLI；from_plan",
+   "changed": [
+    "domain/prompt.py"
+   ]
+  },
+  {
+   "when": "2026-12-16 21:05:45",
+   "reason": "论文驱动补齐：sleep/energy/emotion/agency/wants/future/life/forgetting/event/expression；消费端",
+   "changed": [
+    "domain/prompt.py"
+   ]
+  },
+  {
+   "when": "2026-12-17 12:26:53",
+   "reason": "角色扮演：换掉被照抄的情绪示例；PROX 拦异地来找我/来找你",
+   "changed": [
+    "domain/prompt.py"
+   ]
+  },
+  {
+   "when": "2026-12-17 13:17:51",
+   "reason": "人设补丁：persona 同步/情绪示例按状态/校园连续弧/agency outcome/重复措辞",
+   "changed": [
+    "persona-v2.md",
+    "domain/prompt.py"
+   ]
+  },
+  {
+   "when": "2026-12-18 01:40:19",
+   "reason": "独立的人 v1：独立提示词/示例/走开边界；崩时可接不住；不替决定",
+   "changed": [
+    "domain/prompt.py"
+   ]
+  },
+  {
+   "when": "2026-12-18 18:59:35",
+   "reason": "1218消息复盘：图不被续梦/有点怪先问/initiative pending/午饭事实+meal guard/情绪原因",
+   "changed": [
+    "domain/prompt.py"
+   ]
+  },
+  {
+   "when": "2026-12-21 13:00:02",
+   "reason": "V3 修复(12-21)：_day_activity 按课表兜底、her_action>12h 不注入、[别复述] 规则；配合 turn_service 防复述/去重复早/上课禁睡醒词",
+   "changed": [
+    "domain/prompt.py"
+   ]
+  },
+  {
+   "when": "2026-12-21 16:34:57",
+   "reason": "V3 反问“不是X吗”=确认X 的短规则；配合 _correction_fix；V4 上下文/餐时段属 canary 守卫",
+   "changed": [
+    "domain/prompt.py"
+   ]
+  }
+ ]
+}

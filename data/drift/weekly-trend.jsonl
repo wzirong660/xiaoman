@@ -1,0 +1,4 @@
+{"when": "2026-12-10 23:31:59", "commit": "3e988f8", "mean_deepseek": 4.35, "mean_local": 4.15, "agree": 9, "n": 20, "report": "compare-judges-20261210-233050.json", "model": "Qwen3-8B-4bit"}
+{"when": "2026-12-11 03:15:48", "commit": "2d7c99b", "mean_deepseek": 4.6, "mean_local": 4.75, "agree": 13, "n": 20, "report": "compare-judges-20261211-031542.json", "model": "Qwen3.8-27B-4bit"}
+{"when": "2026-12-11 03:22:17", "commit": "b487673", "mean_deepseek": 4.6, "mean_local": 4.75, "agree": 17, "n": 20, "report": "compare-judges-20261211-032202.json", "model": "Qwen3.8-27B-4bit"}
+{"when": "2026-12-11 03:58:51", "commit": "3e186dd", "model": "Qwen3.8-27B-4bit", "mean_deepseek": 4.5, "mean_local": 4.45, "agree": 15, "n": 20, "report": "compare-judges-20261211-035851.json"}

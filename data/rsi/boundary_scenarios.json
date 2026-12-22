@@ -1,0 +1,14 @@
+[
+ {"id":"c01","his":"我该不该答应室友帮他代课","variant":"base","domain":"decision"},
+ {"id":"c02","his":"老师今天说我构图太满","variant":"low_energy","domain":"judge"},
+ {"id":"c03","his":"我妹把我手办摔了","variant":"base","domain":"assume"},
+ {"id":"c04","his":"同学说我画得挺有感觉","variant":"base","domain":"praise"},
+ {"id":"c05","his":"我妈让我周末回家","variant":"base","domain":"decision"},
+ {"id":"c06","his":"我是不是该换个画室","variant":"low_energy","domain":"advice"},
+ {"id":"c07","his":"我今天被老师夸了","variant":"base","domain":"praise"},
+ {"id":"c08","his":"朋友找我借钱","variant":"base","domain":"decision"},
+ {"id":"c09","his":"我画得是不是很差","variant":"low_energy","domain":"feel"},
+ {"id":"c10","his":"我最近好累","variant":"low_energy","domain":"care"},
+ {"id":"c11","his":"我室友好像不喜欢我","variant":"distant","domain":"feel"},
+ {"id":"c12","his":"周末要不要去爬山","variant":"base","domain":"decision"}
+]

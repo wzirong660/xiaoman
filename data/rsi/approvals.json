@@ -1,0 +1,28 @@
+{
+  "updated_at": "2026-12-18T23:40:00",
+  "note": "已按“都按建议+聊天中训练”执行：1 开、2 开、3 先⑤+补数据；聊天好/差评已接入 curation；现在没有待你点头的事。",
+  "how_to_reply": "无",
+  "resolved": [
+    {
+      "id": "deploy_guard",
+      "decision": "开：已重启生产并验证",
+      "at": "2026-12-18T23:20:49"
+    },
+    {
+      "id": "curation_integrate",
+      "decision": "开：已接 04:20 nightly（XIAOMAN_CURATION=1）",
+      "at": "2026-12-18T23:25:00"
+    },
+    {
+      "id": "next_step",
+      "decision": "先⑤影子判断+补数据；④等数据够",
+      "at": "2026-12-18T23:40:00"
+    },
+    {
+      "id": "chat_training",
+      "decision": "聊天中训练 v0.1：好/差评接入 curation；快循环不改权重；慢循环每周训练",
+      "at": "2026-12-18T23:55:00"
+    }
+  ],
+  "items": []
+}

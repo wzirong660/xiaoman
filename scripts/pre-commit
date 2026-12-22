@@ -1,0 +1,29 @@
+#!/bin/bash
+# 提交前快速检查（pre-commit）：单测 + 隔离 + 空白检查，约 4 秒。
+# 重活（真实通道冒烟 / 覆盖率）不放在这里，留手动 ./scripts/check.sh --smoke。
+# 临时跳过：git commit --no-verify
+set -u
+PY="${XIAOMAN_PY:-$HOME/dafeiyu/miniconda3/envs/dafeiyu/bin/python}"
+[ -x "$PY" ] || PY="$(command -v python3)"
+cd "$(git rev-parse --show-toplevel)" || exit 1
+
+if ! "$PY" -m unittest discover -s tests -q >/tmp/xiaoman-precommit.tests 2>&1; then
+  tail -15 /tmp/xiaoman-precommit.tests
+  echo "❌ 单测没过，提交已取消（--no-verify 可跳过）"
+  exit 1
+fi
+if ! "$PY" check_isolation.py >/dev/null 2>&1; then
+  echo "❌ 隔离检查没过"
+  exit 1
+fi
+if ! "$PY" scripts/check_pii.py --staged >/dev/null 2>&1; then
+  "$PY" scripts/check_pii.py --staged
+  echo "❌ PII/密钥扫描没过，提交已取消"
+  exit 1
+fi
+if ! git diff --cached --check; then
+  echo "❌ 暂存区有空白错误"
+  exit 1
+fi
+n=$(grep -oE "Ran [0-9]+ test" /tmp/xiaoman-precommit.tests | grep -oE "[0-9]+" | head -1)
+echo "✅ pre-commit：${n:-?} 项单测 + 隔离 + 空白检查通过"

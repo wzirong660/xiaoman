@@ -1,0 +1,133 @@
+# Python
+__pycache__/
+*.pyc
+.DS_Store
+
+# 运行状态/数据库：不入库，单独备份
+lore.db
+lore.db-*
+traces/
+
+# 训练数据/模型权重（含真实对话/私人数据，永不入库）
+data/finetune/
+models/
+
+# 隐私：私人特调档案（永不入库）
+data/private/
+
+# 隐私语料：旧聊天/旧沙盒
+data/legacy-chat.jsonl
+data/legacy-sandbox/
+!data/legacy-sandbox/
+data/legacy-sandbox/*
+!data/legacy-sandbox/golden-baseline.json
+data/human-chat/
+
+# 测试原始结果（报告 md 保留，json 不提交）
+logs/*.json
+logs/archive/
+logs/legacy50*
+
+# 运行时产物：日志/pid 不入库（现放 ~/dafeiyu/run/，这里是防手滑）
+logs/*.log
+logs/*.pid
+run/
+
+# 密钥
+*key*.txt
+*.pem
+.env
+
+# 生成物
+*.pdf
+data/style-cards.jsonl
+lore_test.db
+lore_test.db-shm
+lore_test.db-wal
+
+# 人味评测快照：本地留档，不提交（docs/02 有说明）
+# 例外：judge-baseline.json 必须入库。它是固定探针的合成回复+分数，不含真实聊天；
+# 不入库的话换台机器第一次跑 --judge 会自建基线并报"通过"，门禁就成了自我批准。
+logs/eval/*
+!logs/eval/judge-baseline.json
+
+# 覆盖率产物
+.coverage
+.coverage.*
+
+# 每日抽样（含真实聊天内容，只留本地）
+logs/review/
+
+# 案例库（含真实聊天，只留本地）
+logs/cases/
+
+# 夜间整理（含真实对话，只留本地）
+logs/nightly/
+
+# 模拟一天的对话（临时库，只留本地）
+logs/sim/
+
+# 盲选页面与结果
+logs/blind/
+
+# 成本统计（token 用量）
+logs/cost/
+
+# 人工打分（好/差）
+logs/ratings/
+
+# 留出评测集（语料派生，只留本地）
+data/eval/
+!data/eval/
+data/eval/*
+!data/eval/holdout-manifest.json
+
+# 真实感测试报告
+logs/realism/
+
+# 开发日志（含真实聊天/账号，不入库）
+logs/开发日志.md
+
+# 旧个人事实提取（含私人信息，永不入库）
+logs/旧小满*
+
+# 开源：运行日志默认不入库，只保留判官基线
+logs/*
+!logs/eval/
+logs/eval/*
+!logs/eval/judge-baseline.json
+
+# 开源：旧语气例子只留本地，不进公开仓库
+data/examples/
+
+# 语气训练/清洗数据（含真实聊天，永不入库）
+data/voice/
+
+# 生活判断离线模拟日志（开发端看）
+logs/judgment/
+
+# 夜间 curation 候选（含真实聊天，永不入库/开源）
+data/curation/
+
+# 生活思考模拟日志（开发端看）
+logs/thinking/
+logs/v0/
+logs/full_ft_test/
+logs/brain/
+data/brain/
+
+# RSI canary / 真实数据池（真实对话，私有）
+logs/canary/
+data/canary/report-latest.*
+data/canary/feedback.jsonl
+data/rsi/pool/
+data/rsi/feedback.jsonl
+data/rsi/status.md
+data/rsi/status.json
+data/rsi/boundary_eval.json
+
+# 状态修复备份（私有）
+data/backups/
+data/v4_corpus/papers/raw/
+logs/loop/
+logs/outbound/

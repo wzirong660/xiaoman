@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key><string>com.xiaoman.initiative</string>
+    <key>ProgramArguments</key>
+    <array>
+        <string>/Users/gugugaga/dafeiyu/miniconda3/envs/dafeiyu/bin/python</string>
+        <string>/Users/gugugaga/Desktop/小满/项目/manage.py</string>
+        <string>initiative-tick</string>
+    </array>
+    <key>WorkingDirectory</key><string>/Users/gugugaga/Desktop/小满/项目</string>
+    <key>StartInterval</key><integer>900</integer>
+    <key>RunAtLoad</key><true/>
+    <key>EnvironmentVariables</key>
+    <dict><key>PATH</key><string>/Users/gugugaga/.local/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin</string></dict>
+    <key>StandardOutPath</key><string>/Users/gugugaga/dafeiyu/run/initiative.log</string>
+    <key>StandardErrorPath</key><string>/Users/gugugaga/dafeiyu/run/initiative.log</string>
+    <key>LimitLoadToSessionType</key><string>Aqua</string>
+</dict>
+</plist>

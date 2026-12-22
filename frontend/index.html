@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>余小满</title>
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="brand">余小满<span>Web · 测试版</span></div>
+    <div class="portrait"><div class="face">满</div><i class="online"></i></div>
+    <h1>余小满</h1>
+    <p class="sub">湖北美院 · 油画 · 在武汉</p>
+    <div class="status"><i></i><span id="conn">连接中</span></div>
+    <div class="card">
+      <div class="cardLabel">关系</div>
+      <strong id="stage">—</strong>
+      <p id="stageHint">正在读取</p>
+    </div>
+    <div class="card">
+      <div class="cardLabel">此刻</div>
+      <strong id="mood">—</strong>
+      <p id="activity">—</p>
+    </div>
+    <div class="sideFoot">
+      <button id="newChat" class="ghost">新会话</button>
+      <span id="msgCount">0 条</span>
+    </div>
+  </aside>
+
+  <main class="chat">
+    <header class="top">
+      <div><strong>余小满</strong><span id="topStatus">在线 · 不同城</span></div>
+      <button id="refresh" class="icon" title="刷新">↻</button>
+    </header>
+    <div id="feed" class="feed">
+      <div class="empty" id="empty">
+        <div class="emptyFace">满</div>
+        <p>今天想聊什么？</p>
+        <small>Web 测试版 · 独立测试数据</small>
+      </div>
+    </div>
+    <div id="typing" class="typing" hidden><i></i><i></i><i></i><span>正在输入</span></div>
+    <form id="form" class="composer">
+      <div id="preview" class="preview" hidden><img id="previewImg" alt=""><button type="button" id="removeImg">×</button></div>
+      <div class="composerRow">
+        <label class="attach" title="发图片">＋<input id="file" type="file" accept="image/*" hidden></label>
+        <textarea id="text" rows="1" placeholder="说点什么…" autocomplete="off"></textarea>
+        <button id="send" class="send" type="submit">发送</button>
+      </div>
+      <div class="hint">Enter 发送 · Shift+Enter 换行</div>
+    </form>
+  </main>
+</div>
+<script src="/app.js"></script>
+</body>
+</html>

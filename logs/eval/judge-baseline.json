@@ -1,0 +1,14 @@
+{
+ "when": "synthetic-2026-12-14",
+ "version": "synthetic",
+ "dirty": false,
+ "days": 7,
+ "stage": "2",
+ "judge": "deepseek-flash",
+ "n": 20,
+ "failed": 0,
+ "mean": 4.6,
+ "stdev": 0.28,
+ "ones": 0,
+ "rows": []
+}
