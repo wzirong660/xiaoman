@@ -22,7 +22,7 @@
 
 ## 目录
 
-`interfaces/ application/ domain/ infrastructure/` V3；`brain/` V4（大脑/嘴/canary/loop/life/corpus/eval）；`scripts/` 运维/检查/语料管线；`tests/` 932 项；`docs/` 41 篇 canonical；`data/` 88M（2.2d 模型、事件台账、当前配置/语料统计；真实聊天/记忆/语料正文/权重不进 git）；`ops/` launchd/看门狗；`logs/` 运行日志（gitignore）。
+`interfaces/ application/ domain/ infrastructure/` V3；`brain/` V4（大脑/嘴/canary/loop/life/corpus/eval）；`scripts/` 运维/检查/语料管线；`tests/` 932 项；`docs/` 42 篇 canonical；`data/` 88M（2.2d 模型、事件台账、当前配置/语料统计；真实聊天/记忆/语料正文/权重不进 git）；`ops/` launchd/看门狗；`logs/` 运行日志（gitignore）。
 
 ## 常用
 
