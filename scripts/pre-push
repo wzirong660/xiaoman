@@ -1,13 +1,26 @@
 #!/bin/bash
 # pre-push：禁止把私人数据库/真实聊天/密钥推到任何远端。
-# 私有版如果误配了 remote，也会在这里被挡住（私有版永远不 push）。
+# 允许：用户明确授权的私有代码仓库（仅 owner）推“当前干净快照”；旧历史留本地。
+# 只检查本次推送的 commit 范围（stdin 的 refs）；不再用 --all（否则本地 local-history 会误拦干净快照）。
 set -u
 R="$(git rev-parse --show-toplevel)"; cd "$R" || exit 1
-bad="$(git log --all --diff-filter=A --pretty=format: --name-only 2>/dev/null | sort -u | grep -E '(^|/)\.env$|\.db$|(^|/)logs/backup/|(^|/)data/human-chat/|(^|/)data/legacy-chat\.jsonl|(^|/)data/private/|recent-dialogue\.md|private-state\.md|owner-profile|owner-full|\.pem$' || true)"
-if [ -n "$bad" ]; then
-  echo "❌ pre-push 拒绝：历史里出现私人/敏感文件："
-  echo "$bad" | head -20
-  echo "私有版永远不要 push；开源版需先过滤历史。"
+BAD_RE='(^|/)\.env$|\.db$|(^|/)logs/backup/|(^|/)data/human-chat/|(^|/)data/legacy-chat\.jsonl|(^|/)data/private/|recent-dialogue\.md|private-state\.md|owner-profile|owner-full|\.pem$|(^|/)\.ssh/'
+bad=""
+while read -r local_ref local_sha remote_ref remote_sha; do
+  [ -n "${local_sha:-}" ] || continue
+  case "$local_sha" in 0000000000000000000000000000000000000000) continue ;; esac
+  if [ -z "${remote_sha:-}" ] || [ "$remote_sha" = "0000000000000000000000000000000000000000" ]; then
+    commits="$local_sha"          # 新分支：检查该提交可达的历史（干净快照只有一条）
+  else
+    commits="$remote_sha..$local_sha"
+  fi
+  found="$(git log --format= --name-only $commits 2>/dev/null | sort -u | grep -E "$BAD_RE" || true)"
+  if [ -n "$found" ]; then bad="${bad}${found}"$'\n'; fi
+done
+if [ -n "${bad//[[:space:]]/}" ]; then
+  echo "❌ pre-push 拒绝：本次推送包含私人/敏感文件："
+  printf '%s' "$bad" | head -20
+  echo "真实数据库/聊天/密钥不得 push；公开仓库只能推干净快照/已过滤历史；私有仓库仅限 owner 且干净快照。"
   exit 1
 fi
 exit 0
