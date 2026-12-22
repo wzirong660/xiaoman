@@ -5,7 +5,7 @@
 
 ## 一、下载
 
-- 直接下载：打开 [Releases](https://github.com/wzirong660/xiaoman/releases)，下载 `Source code (zip)` 或 `xiaoman-v0.1.0-source.zip`；
+- 直接下载：打开 [Releases](https://github.com/wzirong660/xiaoman/releases)，下载 `Source code (zip)` 或 `xiaoman-v0.1.1-source.zip`；
 - 或者：`git clone https://github.com/wzirong660/xiaoman.git`（GitHub 网页也可 `Code → Download ZIP`）；
 - 包里是**代码/文档/测试/配置/参考**；真实聊天、记忆库（`lore.db`）、模型权重、日志、密钥**不包含**。
 
@@ -15,7 +15,7 @@
 
 ```bash
 # 1. 环境：Python 3.12（3.10+ 应可）；进入解压后的目录
-cd xiaoman          # 或 xiaoman-v0.1.0
+cd xiaoman          # 或 xiaoman-v0.1.1
 python3 -m venv .venv && . .venv/bin/activate
 pip install -r requirements.txt
 

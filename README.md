@@ -7,7 +7,7 @@
 
 ## 想体验 / 下载
 
-- **下载**：[GitHub Releases](https://github.com/wzirong660/xiaoman/releases)（`Source code (zip)` / `xiaoman-v0.1.0-source.zip`）；或 `git clone https://github.com/wzirong660/xiaoman.git`；
+- **下载**：[GitHub Releases](https://github.com/wzirong660/xiaoman/releases)（`Source code (zip)` / `xiaoman-v0.1.1-source.zip`）；或 `git clone https://github.com/wzirong660/xiaoman.git`；
 - **最快体验（不接 QQ）**：`pip install -r requirements.txt` → `export DEEPSEEK_API_KEY=... XIAOMAN_LLM=deepseek-flash` → `python beta_chat.py` → 打开 `http://127.0.0.1:8800`；详见 [QUICKSTART.md](QUICKSTART.md)；
 - **完整 QQ 版**：需要自备 QQ 小号 + NapCat + 自己的模型 key；参考 [QUICKSTART.md](QUICKSTART.md) 和 `docs/03-运行手册.md`（生产配置需按你的机器改）；
 - **没有在线试用站、没有一键安装包、V4 权重/真实数据不随仓库分发**；本地体验走 V3 主轨，用你自己的 API key，聊天只写本机 `lore.db`。
