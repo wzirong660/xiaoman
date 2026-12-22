@@ -29,6 +29,22 @@ class T(TempDbMixin, unittest.TestCase):
             vs = inv.check(text, base(), his="肉", context=CTX, kind="reply")
             self.assertNotIn("short_answer", {x["code"] for x in vs}, text)
 
+    def test_v4_hungry_contradiction_blocked(self):
+        ctx = [{"role": "assistant", "content": "太辣了，吃一半搁那了。你中午吃的啥"},
+               {"role": "user", "content": "饺子今天冬至了"},
+               {"role": "assistant", "content": "冬至啊，那得吃饺子。你啥馅的"}]
+        r = base(context=ctx, day_plan={"lunch": "十二点多在食堂吃的，吃完回宿舍了"})
+        vs = inv.check("肉馅的吧，热乎的。我中午没吃上，饿着。", r, his="肉", context=ctx, kind="canary")
+        self.assertIn("self_meal", {x["code"] for x in vs})
+        self.assertTrue(inv.blocking(vs))
+
+    def test_hungry_not_blocked_when_no_evidence(self):
+        ctx = [{"role": "assistant", "content": "吃了就行。我脚泡得有点发麻，先起来了"}]
+        r = base(context=ctx, day_plan={"lunch": "十二点多在食堂吃的，吃完回宿舍了"})
+        self.assertNotIn("self_meal", {x["code"] for x in inv.check("我还没吃饭呢。", r, his="吃了吗", context=ctx, kind="canary")})
+        r2 = base(context=ctx, day_plan={"lunch": "没吃"})
+        self.assertNotIn("self_meal", {x["code"] for x in inv.check("我中午没吃上。", r2, his="吃了吗", context=ctx, kind="canary")})
+
     def test_invariant_fix_records_final_not_stale(self):
         with patch.object(ts, "_rewrite", return_value="啥肉啊？"):
             out, info = ts._invariant_fix([], "肉", "那挺好，热乎的。你们冬至还炖肉啊，我们这就认饺子",

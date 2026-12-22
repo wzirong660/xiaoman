@@ -76,6 +76,34 @@ def _short_answer_drift(out: str, his: str, ctx: list[dict] | None, recent: list
     return token
 
 
+SELF_NO_EAT_RE = re.compile(r"(?:我|自己)[^。！？?？]{0,6}(?:没吃上|没吃饭|饿着|饿了一天)")
+EAT_SELF_RE = re.compile(r"(?:我[^。！？]{0,8}(?:吃了|吃完|吃过|吃了一半|吃一半|在食堂吃)|吃了一半|吃一半搁|刚吃完|在食堂吃了)")
+MEAL_KEY = {"中午": "lunch", "午饭": "lunch", "早上": "morning", "早饭": "morning", "晚上": "evening", "晚饭": "evening"}
+
+
+def _self_meal_bad(out: str, ctx: list[dict] | None, reality: dict, recent: list[str]) -> str:
+    """V4/V3 自述“没吃上/饿着”与她上一句/当天安排（吃过）矛盾时拦下（2026-12-22 冬至 V4 事故）。"""
+    if not SELF_NO_EAT_RE.search(out or ""):
+        return ""
+    meal = next((w for w in MEAL_KEY if w in (out or "")), "")
+    lines = [str(x.get("content") or "") for x in (ctx or []) if x.get("role") == "assistant"] + list(recent or [])
+    for line in lines:
+        if not EAT_SELF_RE.search(line):
+            continue
+        if not meal:
+            return "自述没吃/饿着，与上一句吃过的说法矛盾"
+        if any(w in line for w in MEAL_KEY):
+            return "自述没吃/饿着，与上一句吃过的说法矛盾"
+        if re.search(r"吃了一半|吃一半搁|刚吃完", line):
+            return "自述没吃/饿着，与上一句吃过的说法矛盾"
+    plan = reality.get("day_plan") if isinstance(reality, dict) else None
+    if meal and isinstance(plan, dict):
+        body = str(plan.get(MEAL_KEY[meal]) or "")
+        if re.search(r"(?<!没)吃", body):
+            return "自述没吃/饿着，与当天安排矛盾"
+    return ""
+
+
 def _shared(a: str, b: str) -> list[str]:
     sp = [w for w in topics.TOPIC_WORDS if w in a and w in b]
     bg = sorted(topics._content_bigrams(a) & topics._content_bigrams(b))
@@ -148,6 +176,11 @@ def check(text: str, reality: dict, his: str = "", context: list[dict] | None = 
         drift = _short_answer_drift(out, h, ctx, recent)
         if drift:
             res.append(_v("short_answer", f"短回答被扩成另一道菜：{drift}"))
+    # 自述没吃/饿着 与 她刚说吃过/当天安排矛盾（V4/V3 共查）
+    if is_reply:
+        sm = _self_meal_bad(out, ctx, reality, recent)
+        if sm:
+            res.append(_v("self_meal", sm))
     # 反问/确认“不是X吗”=X（只 reply/canary）
     m = NEG_RE.search(h) if is_reply else None
     if m:
