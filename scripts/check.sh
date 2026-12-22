@@ -65,6 +65,10 @@ for arg in "$@"; do
         echo "（没装 coverage，跳过；pip install -r requirements-dev.txt）"
       fi
       ;;
+    --supervise)
+      step "全链路监管"
+      run "$PY" scripts/supervise.py
+      ;;
     --judge)
       step "判官门禁（20 句人味）"
       run "$PY" scripts/judge_gate.py

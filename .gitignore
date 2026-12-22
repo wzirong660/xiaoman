@@ -131,3 +131,6 @@ data/backups/
 data/v4_corpus/papers/raw/
 logs/loop/
 logs/outbound/
+
+# 出站审计是运行产物（含真实聊天摘录，仅本地私有；不入 git、不进开源）
+data/rsi/outbound-audit.md

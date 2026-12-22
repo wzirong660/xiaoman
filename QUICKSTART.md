@@ -44,7 +44,7 @@ python beta_chat.py
 
 ## 四、现在能看到什么 / 看不到什么
 
-- 能看：V3 主轨的对话、状态/关系阶段、记忆、时间/餐/上课/反问/重复等守卫、统一输出链、夜间整理脚本、测试（929 项）、审查/回放工具；
+- 能看：V3 主轨的对话、状态/关系阶段、记忆、时间/餐/上课/反问/重复等守卫、统一输出链、夜间整理脚本、测试（932 项）、审查/回放工具；
 - **看不到**：V4 候选权重（2.2d 大脑 + speaker v1 未开源/未随仓库分发；仓库里只有代码/评测脚本/候选配置，V4 canary 暂停中）；真实聊天记忆库；作者的 QQ 生产环境；
 - 没有在线 Demo、没有 App 安装包、没有一键 Docker；现在只有源码 + 本地网页/CLI；
 - 这是陪伴型 AI，不是心理治疗/医疗建议；如果你或身边的人处在情绪危机，请优先联系现实中的朋友、家人或专业机构；请勿用它替代现实关系；
@@ -53,7 +53,7 @@ python beta_chat.py
 ## 五、想反馈/一起改
 
 - 问题/建议：GitHub [Issues](https://github.com/wzirong660/xiaoman/issues)；
-- 本地自检：`python -m unittest discover -s tests -q`（929 项）或 `./scripts/check.sh --full`（macOS 生产收口；Linux/Windows 可只跑测试）；
+- 本地自检：`python -m unittest discover -s tests -q`（932 项）或 `./scripts/check.sh --full`（macOS 生产收口；Linux/Windows 可只跑测试）；
 - 隐私/红线：别把真实聊天/密钥/记忆库提交到公开仓库；提交前 `python scripts/check_pii.py`。
 
 ## 六、作者的话

@@ -1,28 +1,33 @@
-# 旧数据：只做参考，不进记忆
+# data/：分类与边界（2026-12-23 起）
 
-## 保留
+> 完整分类、链路和监管见 [`docs/186-数据分类与链路监管-2026-12-23.md`](../docs/186-数据分类与链路监管-2026-12-23.md)。
+> 一句话：**这里只放配置/夹具/参考；真实聊天、记忆库、模型、日志、密钥都不在这里（或已被 gitignore）。**
 
-```
-legacy-chat.jsonl                 旧关系真实聊天，只做风格/行为参考
-examples/voice-examples-clean.jsonl 11 条可信语气例子，只做参考（本地保留，不进公开 git）
-legacy-sandbox/                   旧沙盒：105 条对话、66 票、99 题、20 条旧黄金集
-```
+## 进 git 的（可公开，经 PII 扫描）
 
-## 旧沙盒怎么用
+| 路径 | 内容 |
+|---|---|
+| `model.json`、`world.json`、`prices.json` | 模型/世界/价格配置 |
+| `her-life.jsonl`、`life/`、`thinking/scenarios.jsonl` | 人设生活/思考夹具（非真实聊天） |
+| `incidents/incidents.jsonl` | 事故回放夹具（人工整理；10 条） |
+| `rsi/*.json`（pilot/approvals/boundary_scenarios） | RSI 配置/场景；**不含**真实池/反馈 |
+| `daily/briefs.json` | 每日 QQ 简报文案 |
+| `reference/`、`legacy-sandbox/golden-baseline.json`、`style-cards.curated.jsonl`、`drift/anchor.json`、`corpus-manifest.json` | 参考/基线/锚点 |
 
-见 `legacy-sandbox/README.md`：只做回归/参考，不迁移记忆、不自动训练、不进外部审阅包。
+## 不进 git（真实数据/运行产物/模型）
+
+| 路径 | 说明 |
+|---|---|
+| `../lore.db`、`../logs/`、`../traces/` | 真实消息/事件/任务、出站/成本/主动/日更/审计等运行数据 |
+| `data/rsi/outbound-audit.md`、`data/canary/report-latest.*` | 运行审计产物（含真实摘录）；已 ignore，不留 git |
+| `data/human-chat/`（37M）、`data/voice/`（5.9M）、`data/brain/`（42M）、`data/v4_corpus/`、`data/eval/`、`data/curation/`、`data/finetune/` | 真实/原始语料、训练/评测数据、模型产物 |
+| `data/legacy-chat.jsonl`、`data/private/`、`data/examples/` | 旧真实聊天/私档/旧语气例子；永不入库/不外发 |
+| `data/rsi/pool/`、`data/rsi/feedback.jsonl`、`data/rsi/status.*`、`data/rsi/boundary_eval.json` | 真实候选池/反馈/状态；已 ignore |
 
 ## 规则
 
-- **不迁移为记忆**：新关系是网上刚认识，旧亲密不能带进来。
-- **不自动注入**：新框架不读这些文件；只有人工比对时才看。
-- **不进代码审阅包**：这些是隐私数据，不发给外部。
-- 133 条旧例子库已废弃：错位、旧名字、无标签；只留 12 条可信的。
-
-## 不保留
-
-```
-旧 person v1 / 旧插件 / 旧训练实验 / 旧协作 / 旧备份
-```
-
-**已移入废纸篓。**
+- **测试只写临时目录**：`tests/_tmpdb.py` 的 `ISOLATED_ENV`（cost/rewrite/daily-chat/chat-bank/life/studio/nightly/outbox/sent_tasks + outbound/cases）；`tests/test_output_isolation.py` 防回归。
+- **真实聊天/记忆/模型/密钥永不进公开仓库、审查包、Release**；确需外发先过 `scripts/check_pii.py` + 人工看。
+- **清洗/删除**：先备份到 `~/dafeiyu/quarantine/`，再改；`python scripts/supervise.py` 应显示“生产日志无测试污染 / DB 无测试 session / 公开仓库无运行产物”。
+- **旧数据参考**：旧 `legacy-chat/legacy-sandbox` 只做风格/回归参考，不迁移为记忆、不自动注入、不训练；见 `legacy-sandbox/README.md`。
+- **旧数据迁移已移入废纸篓**；当前只保留这份分类与必要夹具。
