@@ -1167,7 +1167,16 @@ def _invariant_fix(msgs, his: str, out: str, session_id: str, now_dt, provider: 
         out2, vs, act = _oc.review(out, his, history, session_id, kind="reply", now=now_dt,
                                    rewrite=(_rw if allow_rewrite else None),
                                    fallback=_fallback_reply(m, his, request_id), log=False)
-        return (out2 or out), {"violations": vs, "action": act, "rewrite_allowed": bool(allow_rewrite)}
+        info = {"violations": vs, "action": act, "rewrite_allowed": bool(allow_rewrite)}
+        if act == "rewritten" and out2:
+            # 台账/审计要记“终稿还剩下什么”，不能把改写前的旧违规当成终稿违规（13:02 冬至误报）
+            try:
+                _, v2 = _oc.inspect(out2, his, history, session_id, kind="reply", now=now_dt)
+                info = {"violations": v2, "action": act, "rewrite_allowed": bool(allow_rewrite),
+                        "initial_violations": vs}
+            except Exception:
+                pass
+        return (out2 or out), info
     except Exception as e:  # noqa: BLE001
         return out, {"error": type(e).__name__, "violations": [], "action": "error"}
 

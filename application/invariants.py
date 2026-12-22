@@ -52,6 +52,30 @@ def _recent_texts(reality: dict, now_ts: float, within_min: float = 180.0) -> li
     return [x for x in out if x]
 
 
+def _short_answer_drift(out: str, his: str, ctx: list[dict] | None, recent: list[str]) -> str:
+    """他回一个字/短词时，若上一句在问“啥馅/什么口味”，回复却把它扩成另一道菜（肉→炖肉）并编习俗，拦下。"""
+    h = (his or "").strip()
+    if not h or len(h) > 6 or re.search(r"[，。！？,.!?；;：:、\s]", h):
+        return ""
+    last_a = ""
+    for x in reversed(ctx or []):
+        if x.get("role") == "assistant" and str(x.get("content") or "").strip():
+            last_a = str(x.get("content") or "").strip(); break
+    if not last_a and recent:
+        last_a = recent[-1]
+    if not last_a:
+        return ""
+    if not re.search(r"(啥馅|什么馅|哪种馅|什么肉|啥肉|什么菜|啥菜|啥口味|什么口味|哪种)", last_a):
+        return ""
+    m = re.search(r"(炖|炒|煮|烧|蒸|煎|炸|烤|焖|拌)(肉|菜|蛋|鱼|虾|鸡|鸭|牛|羊|猪)", out or "")
+    if not m:
+        return ""
+    token = m.group(0)
+    if token in h or m.group(1) in (last_a + h):
+        return ""
+    return token
+
+
 def _shared(a: str, b: str) -> list[str]:
     sp = [w for w in topics.TOPIC_WORDS if w in a and w in b]
     bg = sorted(topics._content_bigrams(a) & topics._content_bigrams(b))
@@ -119,6 +143,11 @@ def check(text: str, reality: dict, his: str = "", context: list[dict] | None = 
                 and any(w in act for w in ("宿舍", "睡", "赖床", "食堂", "吃饭", "教室", "课")) \
                 and not any(w in act for w in ("画", "素描", "油画")):
             res.append(_v("class_place", f"此刻在{act}却说在画室/正画着"))
+    # 短回答归位（只 reply/canary）：上一句问“啥馅”，他回“肉”=肉馅；不能接成“炖肉”/另起一道菜
+    if is_reply:
+        drift = _short_answer_drift(out, h, ctx, recent)
+        if drift:
+            res.append(_v("short_answer", f"短回答被扩成另一道菜：{drift}"))
     # 反问/确认“不是X吗”=X（只 reply/canary）
     m = NEG_RE.search(h) if is_reply else None
     if m:

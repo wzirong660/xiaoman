@@ -117,7 +117,7 @@ class T(TempDbMixin, unittest.TestCase):
     def test_zaiganma_budget_with_real_state(self):
         self._seed_rich()
         p = self._build("在干嘛", sid=SID)
-        self.assertLessEqual(len(p), 3900)          # 独立补丁后 ~3843；记录，不硬压回旧基线
+        self.assertLessEqual(len(p), 4000)          # 独立补丁后 ~3843；+短回答归位规则（2026-12-22）后 ~3940
         self.assertLessEqual(_block_count(p), 40)   # 独立/情绪/校园弧等新块后 ~37
 
     def test_six_queries_avg_and_blocks_down(self):
@@ -127,14 +127,14 @@ class T(TempDbMixin, unittest.TestCase):
             sizes.append(len(p))
             blocks.append(_block_count(p))
         avg = sum(sizes) / len(sizes)
-        self.assertLessEqual(avg, 3300)             # 瘦身前 2934.2；独立补丁后约 3.2k
+        self.assertLessEqual(avg, 3360)             # 瘦身前 2934.2；独立补丁后约 3.2k；+短回答归位规则后 ~3.33k
         self.assertLessEqual(sum(blocks), 200)      # 新块后仍受控
-        self.assertLessEqual(len(self._build("在干嘛")), 3200)   # 独立补丁后约 3.1k
+        self.assertLessEqual(len(self._build("在干嘛")), 3260)   # 独立补丁后约 3.1k；+短回答归位规则后 ~3.24k
 
     def test_static_rule_blocks_slim(self):
         p = self._build("在干嘛")
         static = _static_chars(p)
-        self.assertLessEqual(static, 1450)          # 改前静态规则块 2006；实测 1348
+        self.assertLessEqual(static, 1500)          # 改前静态规则块 2006；实测 1348；+短回答归位规则后 ~1.48k
         self.assertGreater(static, 1000)            # 防止为了瘦身把规则删空
 
     def test_key_constraints_and_examples_kept(self):
