@@ -18,7 +18,7 @@ for ip in $CANDIDATES; do
   if nc -z -w 3 "$ip" 443 >/dev/null 2>&1; then
     git config --global http.curloptResolve "github.com:443:$ip"
     git config --global http.version HTTP/1.1      # 实测 HTTP/2 偶发 framing 错误/推送挂起；HTTP/1.1 更稳
-    echo "固定 github.com → $ip（HTTP/1.1）"
+    echo "固定 github.com → ${ip}（HTTP/1.1）"
     if GIT_TERMINAL_PROMPT=0 git ls-remote --heads https://github.com/wzirong660/maimai-lens.git >/dev/null 2>&1; then
       echo "✅ git → GitHub 正常"; exit 0
     fi
