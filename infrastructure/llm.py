@@ -92,6 +92,10 @@ def key(provider) -> str:
         p = Path(os.environ.get("XIAOMAN_OPENAI_KEY_FILE") or (H/"dafeiyu/private/openai-key.txt"))
         return p.read_text().strip()
     if provider.startswith("deepseek"):
+        # 开源版本地体验：优先环境变量；生产仍可放私有文件
+        v = (os.environ.get("DEEPSEEK_API_KEY") or os.environ.get("XIAOMAN_DEEPSEEK_KEY") or "").strip()
+        if v:
+            return v
         return (H/"dafeiyu/private/deepseek-key.txt").read_text().strip()
     if provider.startswith("doubao"):
         return (H/"dafeiyu/private/ofox-key.txt").read_text().strip()

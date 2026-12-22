@@ -26,6 +26,17 @@ class T(unittest.TestCase):
             with self.assertRaises(ValueError):
                 llm._openai_config()
 
+    def test_deepseek_key_env(self):
+        old = os.environ.get("DEEPSEEK_API_KEY"); old2 = os.environ.get("XIAOMAN_DEEPSEEK_KEY")
+        os.environ["DEEPSEEK_API_KEY"] = "sk-local-test"; os.environ.pop("XIAOMAN_DEEPSEEK_KEY", None)
+        try:
+            self.assertEqual(llm.key("deepseek"), "sk-local-test")
+            self.assertEqual(llm.key("deepseek-pro"), "sk-local-test")
+        finally:
+            if old is None: os.environ.pop("DEEPSEEK_API_KEY", None)
+            else: os.environ["DEEPSEEK_API_KEY"] = old
+            if old2 is not None: os.environ["XIAOMAN_DEEPSEEK_KEY"] = old2
+
     def test_key_from_env(self):
         with patch.dict(os.environ, {"XIAOMAN_OPENAI_KEY": "abc"}, clear=False):
             self.assertEqual(llm.key("openai"), "abc")
