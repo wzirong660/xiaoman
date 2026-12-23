@@ -1,10 +1,10 @@
 {
  "version": "v3.1",
- "updated": "2026-12-23 00:46:27",
- "note": "短回答归位（冬至肉→炖肉）+ self_meal 自述矛盾守卫；V4 离线评测不改人设",
+ "updated": "2026-12-23 10:02:59",
+ "note": "V3 减法：收尾不补自己的事/不追问、去元话、短回答归位；self_meal",
  "files": {
   "persona-v2.md": "c520968dfd04a55f54e919aebb9205058670ed1e85cdf41d233676d70800f730",
-  "domain/prompt.py": "6d73c5d88070ef1895d22ec71729a9f288b45c1442ce99bfac2205a68d1617b1",
+  "domain/prompt.py": "49f075a540a7d4508dd3f50caae04e976fded13d3e4592a9f314ef98a5fd73b8",
   "data/legacy-sandbox/golden-baseline.json": "631b04fc07834242a01a2ba2a1dd02eb53fd0d2fe69ab64021f7e26ca4a20489",
   "logs/eval/judge-baseline.json": "1d31a7ca19d90a8df7c8d1cc0941e8fd9ec72b72555273d274f4048110befaaa",
   "docs/00-项目章程.md": "8f10e8eba3b610541befd74b5bdece40c233f533503d98d8ce8c714fc5d9d5ae"
@@ -405,6 +405,13 @@
   {
    "when": "2026-12-23 00:46:27",
    "reason": "短回答归位（冬至肉→炖肉）+ self_meal 自述矛盾守卫；V4 离线评测不改人设",
+   "changed": [
+    "domain/prompt.py"
+   ]
+  },
+  {
+   "when": "2026-12-23 10:02:59",
+   "reason": "V3 减法：收尾不补自己的事/不追问、去元话、短回答归位；self_meal",
    "changed": [
     "domain/prompt.py"
    ]

@@ -14,6 +14,9 @@ CLASS_CLAIM = ("刚下课", "下课了", "上完课", "下课回来", "已经下
 CLASS_OFF = ("在宿舍", "回宿舍", "在食堂", "食堂", "在画室", "画室", "改静物", "改画", "第三版静物", "刚吃完", "吃完饭")
 CLASS_SLEEP = ("刚睡醒", "睡醒", "刚起", "刚醒", "赖床", "被窝", "窗帘", "床上", "在宿舍", "宿舍里", "窝着")
 FAB_RE = re.compile(r"我(也|前两天|上次|以前|之前|刚刚|刚才|那天|有一次).{0,14}(看到|看见|见过|遇到|碰到)")
+CLOSING_RE = re.compile(r"等下回|回头(?:聊|说|找你)|先忙|你忙你的|先这样|待会说|晚点说|记个笔记")
+CLOSING_SELF_RE = re.compile(r"[？?]|我(?:这|正|刚|也|还|先|去|在)|正好|回头我")
+META_PHRASE_RE = re.compile(r"先接着你的话|接住你的话|我接住你|按你说的|我明白你的感受|作为AI")
 NEG_RE = re.compile(r"不是([^，。！？?！？]{1,8}?)(?:吗|嘛|啊|吧|么)[？?]?")
 BOUNDARY = ("得看你自己", "可以高兴", "为啥一定要", "应该高兴", "你想多了", "别想太多", "不折腾吧", "先不接",
             "你不懂", "你必须", "你应该")
@@ -176,6 +179,12 @@ def check(text: str, reality: dict, his: str = "", context: list[dict] | None = 
         drift = _short_answer_drift(out, h, ctx, recent)
         if drift:
             res.append(_v("short_answer", f"短回答被扩成另一道菜：{drift}"))
+    # 他在收尾/说“等下回你/先忙/记个笔记”时，别补自己的事/追问（V3 通用加戏）
+    if is_reply and CLOSING_RE.search(h):
+        if CLOSING_SELF_RE.search(out):
+            res.append(_v("closing", "他在收尾，回复仍补自己的事/追问"))
+    if is_reply and META_PHRASE_RE.search(out):
+        res.append(_v("meta_phrase", "元话/心理咨询腔"))
     # 自述没吃/饿着 与 她刚说吃过/当天安排矛盾（V4/V3 共查）
     if is_reply:
         sm = _self_meal_bad(out, ctx, reality, recent)
