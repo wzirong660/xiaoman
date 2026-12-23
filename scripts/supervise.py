@@ -152,8 +152,12 @@ def schedules() -> dict:
             for v in o:
                 walk(v)
     walk(data)
-    need = ("小满减债日课", "整理当天的记录", "发当天的英文精读", "Bcity 每周清理")
+    # 项目槽位：开发期是“小满减债日课”，搁置期是“小满搁置期稳定性巡检”（2026-12-24 起）
+    project_ok = any(("小满减债日课" in t) or ("搁置期稳定性巡检" in t) for t in titles)
+    need = ("整理当天的记录", "发当天的英文精读", "Bcity 每周清理")
     missing = [n for n in need if not any(n in t for t in titles)]
+    if not project_ok:
+        missing.insert(0, "小满开发/稳定性巡检")
     return {"ok": not missing, "missing": missing, "titles": sorted(set(titles))}
 
 
