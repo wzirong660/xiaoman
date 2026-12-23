@@ -1,6 +1,6 @@
 """12-21 V3 事故回归：上课日写成睡懒觉/刚睡醒、回复重播主动事件、重复“早”、stale her_action。"""
 from __future__ import annotations
-import datetime, json, sys, time, unittest
+import datetime, json, sys, unittest
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from _tmpdb import TempDbMixin
