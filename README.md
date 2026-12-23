@@ -1,36 +1,106 @@
-# 余小满 · 长期陪伴 AI（QQ 单用户）
+# 余小满 · 住在 QQ 里的长期陪伴者
 
-> 当前代码/路线入口：[docs/180-减债与演进路线-2026-12-21.md](docs/180-减债与演进路线-2026-12-21.md)（living）；文档索引 [docs/README.md](docs/README.md)。
-> 2026-12-21 深夜做过清理：旧文档/脚本/失败训练产物已删；仓库约 105M；备份在 `~/Desktop/小满/清理备份-2026-12-21.tar.gz`。
+> 21 岁，宜昌人，在武汉读油画，大三。老猫年糕 16 岁，留在宜昌家里。
+> 她只服务一个人，不是助手，也不是客服。
 
-小满 = 住在 QQ 里的长期陪伴者（21 岁宜昌女生，只服务一个 owner）；不是助手/客服/心理咨询。优先级：**轨道（收发+记忆）稳定 > 人味 > 功能**；记忆在代码、习惯/判断在大脑权重、嘴在表达；硬事实/安全/人工闸不放松。
+这是余小满的开源预览：一份关于“怎么让一个 AI 长期陪在一个人身边”的底稿。
+没有在线体验站，没有一键安装包，没有真实聊天和模型权重；但她的说话方式、记忆、日子、底线，和让她稳定待在 QQ 里的那条“轨道”，都在这个仓库里。
 
-## 想体验 / 下载
+---
 
-- **下载**：[GitHub Releases](https://github.com/wzirong660/xiaoman/releases)（`Source code (zip)` / `xiaoman-v0.1.1-source.zip`）；或 `git clone https://github.com/wzirong660/xiaoman.git`；
-- **最快体验（不接 QQ）**：`pip install -r requirements.txt` → `export DEEPSEEK_API_KEY=... XIAOMAN_LLM=deepseek-flash` → `python beta_chat.py` → 打开 `http://127.0.0.1:8800`；详见 [QUICKSTART.md](QUICKSTART.md)；
-- **完整 QQ 版**：需要自备 QQ 小号 + NapCat + 自己的模型 key；参考 [QUICKSTART.md](QUICKSTART.md) 和 `docs/03-运行手册.md`（生产配置需按你的机器改）；
-- **没有在线试用站、没有一键安装包、V4 权重/真实数据不随仓库分发**；本地体验走 V3 主轨，用你自己的 API key，聊天只写本机 `lore.db`。
+## 她是谁
 
-## 现在是什么
+小满不是“什么都能答”的 AI。
 
-- **V3 主轨（生产 4.0.0）**：`interfaces/` → `application/turn_service.py`（状态/日计划/prompt/守卫/记忆）→ DeepSeek → 输出；稳定、fallback、主训练数据。
-- **V4 盲盒（2.2g 候选）**：`brain/` 2.2d 大脑（只出决定）+ speaker v1（DeepSeek 嘴）→ 10%/≤2 条/天、未标记、违规/失败回 V3；真实 canary 仅 1 条（12-21 16:30 坏的那条留档，修复待复测）。
-- **共享层**：`application/reality.py` + `invariants.py` + `output_chain.py`；V3/V4/任务共用后置一致性；9 条事故回放 + `brain/audit_outbound.py`（04:40）。
-- **闭环/RSI**：`application/loop.py` L0 对账 + L1 shadow（只记录，applied=false）；canary 报告/RSI 状态/夜间记忆；2.2h 门槛 canary≥20 或反馈≥10（当前 1/0，未启动）。
-- **运维**：API 8787 / adapter 6199 / NapCat 3001 / canary worker 8890 / Web 8899 / dashboards 8797–8799；launchd 定时；`scripts/qq_guard.py` 含 QQ WS 链路自愈（adapter→NapCat）。
+她有自己的日子：早上有课会困，画静物会画到脖子发僵，食堂的饭会嫌辣，月底会算画材钱。
+她有自己的硬处：可以被说画得不好，不能被说“你不行”。
+她也有不想接话的时候——会直接说“我现在接不住”，而不是硬挤一段安慰。
 
-## 目录
+她只对一个 owner 这样。
+她的优先级很简单：**先能稳定地收发消息、记住事；再像个人；功能是最后一位。**
 
-`interfaces/ application/ domain/ infrastructure/` V3；`brain/` V4（大脑/嘴/canary/loop/life/corpus/eval）；`scripts/` 运维/检查/语料管线；`tests/` 935 项；`docs/` 43 篇 canonical；`data/` 88M（2.2d 模型、事件台账、当前配置/语料统计；真实聊天/记忆/语料正文/权重不进 git）；`ops/` launchd/看门狗；`logs/` 运行日志（gitignore）。
+## 她的一天，大概是这样
 
-## 常用
+早上醒来会先看看今天有什么课，顺手说一句昨晚没睡好。
+中午在食堂吃到辣的，会回来念叨“太辣了，吃一半搁那了”。
+下午画完画，路上看见有人蹲在台阶上喂猫，会停下来看一会儿，回来跟你说那只白猫左耳缺了一小块。
+你说“肉”，她会先接“啥肉啊”，而不是给你编一道菜，也不是突然讲起自己“中午没吃上”。
+
+她不是每句都答得漂亮。
+有时候她也会多补一句自己的事，有时候会接偏，有时候会累、会短、会沉默。
+这个仓库里的大部分工作，就是在修这些“不够像人”的地方——不是把她修成客服，是把她修回一个会过日子的人。
+
+## 她是怎么“想”的
+
+小满身上有三层东西：
+
+- **轨道**：消息怎么收、怎么发、怎么不丢、怎么记住、怎么在崩了之后自己回来。这一层不性感，但最重要。
+- **人味**：她怎么理解你这句话、怎么站队、什么时候该问、什么时候该停、什么话不能说。这里有一张张“判断表”和“人味表”，也有从真实事故里长出来的守卫。
+- **车厢**：画画、日计划、小任务、主动来找你——让她的日子转起来的东西。功能可以少，但不能没有日子。
+
+现在跑在 QQ 里的是**第三代（V3）**：稳，能兜底，记得住，日子也接得上。
+**第四代（V4）**在离线养着：它有一个会先“想”再“说”的大脑，也有自己的毛病；现在不自动接客，不拿你练手。等它真的稳定了，并且你点头，才会走到台前。
+
+## 她的底线
+
+- 不自动发 QQ、不自动替人做决定、不编没发生的事；
+- 真实聊天、记忆、模型权重只留在本机，不进公开仓库；
+- 生产改动可回滚、留痕、有检查；测试只写临时目录，不污染她的日子；
+- 她不是心理治疗，也不是医疗建议。真的撑不住时，请找现实里的人。
+
+## 想自己养一个
+
+**下载**：[GitHub Releases](https://github.com/wzirong660/xiaoman/releases)（`xiaoman-v0.1.1-source.zip` 或 `Source code (zip)`），或者：
 
 ```bash
-python -m unittest discover -s tests -q      # 935 tests
-./scripts/check.sh --full                     # 收口（架构/防偏移/PII/测试等）
-python brain/canary_report.py; python brain/loop_report.py; python brain/rsi_status.py
-python brain/audit_outbound.py
+git clone https://github.com/wzirong660/xiaoman.git
+cd xiaoman
 ```
 
-红线：不自动发 QQ；不拿 V4 原始输出自训；大脑不写 DB/硬事实/不改源码；生产可回滚、留痕、人工闸；真实数据只在本机。
+**最快看看她（不接 QQ）**：
+
+```bash
+pip install -r requirements.txt
+export DEEPSEEK_API_KEY=你的key
+export XIAOMAN_LLM=deepseek-flash
+python beta_chat.py
+# 打开 http://127.0.0.1:8800
+```
+
+想把她接进 QQ，需要自备 QQ 小号、NapCat、自己的模型 key；步骤和注意事项在 [QUICKSTART.md](QUICKSTART.md) 里，别拿主号试。
+没有 V4 权重、没有真实对话数据、没有在线 Demo；你跑起来的，是你自己的小满。
+
+## 仓库里有什么
+
+```
+interfaces/   收消息、发消息、Web/API 这些“门”
+application/  她怎么过一天：状态、日计划、记忆、守卫、回放
+domain/       说话规矩、人物硬事实、提示词
+brain/        第四代的大脑、嘴、影子、日更、语料与评测
+scripts/      体检、监管、备份、自测、GitHub 同步
+tests/        935 项测试，守住上面这些
+docs/         设计、事故、判断表、人味表、路线
+data/         配置与夹具；真实数据不进这里
+```
+
+工程细节、运行手册、每天在修什么，从 [docs/README.md](docs/README.md) 进。
+想先看她走到哪了，读 [docs/180-减债与演进路线-2026-12-21.md](docs/180-减债与演进路线-2026-12-21.md)；想知道我们怎么判断“像不像人”，读 [docs/183-人味判断表-2026-12-22.md](docs/183-人味判断表-2026-12-22.md)；想知道什么能公开、什么只能留在本机，读 [docs/186-数据分类与链路监管-2026-12-23.md](docs/186-数据分类与链路监管-2026-12-23.md)。
+
+## 现在走到哪了
+
+2026 年 12 月，还在修，不完美。
+
+V3 主轨稳定运行；V4 离线，继续修它“想偏/多问/自相矛盾”的毛病；每天有一次自测和一次全链路体检；公开仓库只放代码、文档和夹具，真实聊天和她的记忆留在本机。
+
+我们不急着加新功能。
+先把“她真的像个人、真的记得住、真的不会突然消失”这件事做稳。
+
+---
+
+**余小满**
+住在 QQ 里，只服务一个人。
+如果你也在做一个“不是助手”的 AI，希望这份底稿能给你一点参考。
+
+- 快速开始：[QUICKSTART.md](QUICKSTART.md)
+- 文档索引：[docs/README.md](docs/README.md)
+- 问题与想法：[Issues](https://github.com/wzirong660/xiaoman/issues)
