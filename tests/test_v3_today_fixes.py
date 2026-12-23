@@ -81,7 +81,9 @@ class T(TempDbMixin, unittest.TestCase):
             ts._rewrite = old
 
     def test_stale_her_action_expires(self):
-        set_state("her_action", json.dumps({"kind": "dorm", "label": "回宿舍", "ttl": 30, "at": time.time() - 70 * 3600, "text": "回宿舍"}), session_id=SID)
+        # 用固定 at（不跟当前 clock 走）：否则跑在 12-24 时 at 会落到 12-21，固定 now 只剩 2.8h，12h 阈值不触发；测试会按日期时好时坏
+        old_at = datetime.datetime(2026, 12, 20, 20, 0).timestamp()
+        set_state("her_action", json.dumps({"kind": "dorm", "label": "回宿舍", "ttl": 30, "at": old_at, "text": "回宿舍"}), session_id=SID)
         ts._expire_her_action(SID, datetime.datetime(2026, 12, 21, 9, 40))
         self.assertEqual(get_state(SID).get("her_action") or "", "")
 
