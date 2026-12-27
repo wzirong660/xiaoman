@@ -1,0 +1,24 @@
+# 开发工具配置（运行时不需要这个文件）
+# ruff：只开"会出错"的规则，不做风格强制——这个仓库的风格是紧凑写法，别为了好看改 340 处。
+
+[tool.ruff]
+target-version = "py312"
+line-length = 120
+extend-exclude = ["logs", "data", "traces", "frontend", "04-备份"]
+
+[tool.ruff.lint]
+# E9=语法/IO 级错误；F63/F7/F82=名字未定义类；F401 未用导入；F811 重复定义；F841 未用变量
+select = ["E9", "F63", "F7", "F82", "F401", "F811", "F821", "F841"]
+
+[tool.coverage.run]
+source = ["application", "domain", "infrastructure", "interfaces"]
+omit = ["tests/*", "scripts/*", "manage.py", "beta_chat.py", "check_isolation.py"]
+
+[tool.coverage.report]
+skip_empty = true
+show_missing = true
+
+[tool.ruff.lint.per-file-ignores]
+# 这两处是有意保留的"算出来但不用"的中间变量，别为了好看改 domain 逻辑
+"domain/foundation.py" = ["F841"]
+"scripts/blind_three.py" = ["F841"]

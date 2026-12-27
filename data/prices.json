@@ -1,0 +1,18 @@
+{
+  "deepseek-v4-pro": {
+    "in": 4.0,
+    "out": 16.0
+  },
+  "deepseek-flash": {
+    "in": 0.5,
+    "out": 2.0
+  },
+  "volcengine/doubao-seed-character": {
+    "in": 0.8,
+    "out": 2.0
+  },
+  "volcengine/doubao-seed-2.1-pro": {
+    "in": 4.0,
+    "out": 16.0
+  }
+}

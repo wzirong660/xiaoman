@@ -1,0 +1,73 @@
+:root{
+  --paper:#f7f2e8; --paper2:#fffdf8; --ink:#23211e; --muted:#857d70;
+  --line:#ded5c6; --accent:#9a5d45; --accent2:#5f7561; --shadow:0 18px 50px rgba(71,58,43,.10);
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:
+  radial-gradient(900px 500px at 10% 0%, #fff9ec 0%, transparent 60%),
+  radial-gradient(700px 500px at 100% 100%, #efe4d4 0%, transparent 55%),
+  var(--paper);
+  color:var(--ink);font:15px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;}
+button,textarea,input{font:inherit}
+.app{display:flex;height:100vh;max-width:1180px;margin:0 auto;padding:24px;gap:22px}
+.side{width:290px;flex:0 0 290px;display:flex;flex-direction:column;padding:26px 22px;border:1px solid rgba(120,100,75,.15);border-radius:26px;background:linear-gradient(160deg,#f2eadc,#f8f2e7);box-shadow:var(--shadow)}
+.brand{font-size:13px;letter-spacing:.12em;color:var(--muted);display:flex;justify-content:space-between;align-items:center}
+.brand span{font-size:10px;letter-spacing:.06em;border:1px solid var(--line);padding:2px 7px;border-radius:99px}
+.portrait{position:relative;width:92px;height:92px;margin:34px auto 10px}
+.face{width:92px;height:92px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:38px;color:#fff8ec;background:
+  radial-gradient(circle at 35% 30%, #d8a78d, #a56145 62%, #744332);box-shadow:0 10px 24px rgba(116,67,50,.22);font-family:"Songti SC",serif}
+.portrait .online{position:absolute;right:4px;bottom:8px;width:14px;height:14px;border-radius:50%;background:#5f8b64;border:3px solid #f4ecdf}
+h1{font:600 25px/1.2 "Songti SC","STSong",serif;text-align:center;margin:6px 0 2px}
+.sub{text-align:center;color:var(--muted);font-size:12px;margin:0 0 14px}
+.status{display:flex;align-items:center;justify-content:center;gap:7px;font-size:12px;color:var(--accent2);margin-bottom:20px}
+.status i{width:6px;height:6px;border-radius:50%;background:#5f8b64;box-shadow:0 0 0 4px rgba(95,139,100,.12)}
+.card{border-top:1px solid var(--line);padding:14px 2px}
+.cardLabel{font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
+.card strong{display:block;font-size:15px;margin-top:3px;font-weight:600}
+.card p{font-size:12px;color:var(--muted);margin:3px 0 0}
+.sideFoot{margin-top:auto;display:flex;justify-content:space-between;align-items:center;padding-top:16px;border-top:1px solid var(--line);font-size:11px;color:var(--muted)}
+.ghost{border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:99px;padding:6px 12px;font-size:11px;cursor:pointer}
+.ghost:hover{color:var(--ink);border-color:var(--accent)}
+.chat{flex:1;min-width:0;display:flex;flex-direction:column;border:1px solid rgba(120,100,75,.15);border-radius:26px;background:rgba(255,253,248,.78);box-shadow:var(--shadow);overflow:hidden}
+.top{display:flex;align-items:center;justify-content:space-between;padding:17px 24px;border-bottom:1px solid var(--line);background:rgba(255,253,248,.8);backdrop-filter:blur(8px)}
+.top strong{font-family:"Songti SC",serif;font-size:17px}
+.top span{font-size:11px;color:var(--muted);margin-left:10px}
+.icon{border:0;background:transparent;color:var(--muted);font-size:19px;cursor:pointer}
+.feed{flex:1;overflow:auto;padding:28px 26px 12px;scroll-behavior:smooth}
+.empty{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--muted);text-align:center;gap:6px}
+.emptyFace{width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#efe4d3;color:#9a6c53;font-family:"Songti SC",serif;font-size:22px;margin-bottom:6px}
+.empty p{margin:0;font-family:"Songti SC",serif;color:var(--ink);font-size:18px}
+.empty small{font-size:12px}
+.msg{display:flex;margin:14px 0;gap:9px;align-items:flex-end}
+.msg .avatar{width:28px;height:28px;border-radius:50%;flex:0 0 28px;background:#efe0cc;color:#9a6c53;display:flex;align-items:center;justify-content:center;font-family:"Songti SC",serif;font-size:13px}
+.msg.user{justify-content:flex-end}
+.msg.user .avatar{display:none}
+.bubble{max-width:min(68%,590px);padding:10px 14px;border-radius:17px 17px 17px 5px;background:var(--paper2);border:1px solid rgba(120,100,75,.12);white-space:pre-wrap;word-break:break-word;box-shadow:0 3px 12px rgba(80,65,45,.04)}
+.msg.user .bubble{background:#2b2925;color:#fbf6ec;border:0;border-radius:17px 17px 5px 17px}
+.bubble img{display:block;max-width:260px;max-height:260px;border-radius:11px;margin-bottom:6px}
+.meta{font-size:10px;color:var(--muted);margin:5px 7px 0;text-align:right}
+.typing{display:flex;align-items:center;gap:5px;padding:0 30px 8px;color:var(--muted);font-size:11px}
+.typing i{width:5px;height:5px;border-radius:50%;background:#b6a58f;animation:blink 1.2s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+.typing span{margin-left:3px}
+@keyframes blink{0%,80%,100%{opacity:.25;transform:translateY(0)}40%{opacity:1;transform:translateY(-2px)}}
+.composer{padding:12px 20px 16px;border-top:1px solid var(--line);background:rgba(255,253,248,.86)}
+.composerRow{display:flex;align-items:flex-end;gap:9px;background:#fffdf8;border:1px solid var(--line);border-radius:18px;padding:7px 8px 7px 12px}
+.attach{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--muted);cursor:pointer;flex:0 0 32px;font-size:20px}
+.attach:hover{background:#f3eadc;color:var(--ink)}
+textarea{flex:1;border:0;outline:0;background:transparent;resize:none;max-height:120px;min-height:32px;padding:5px 2px;color:var(--ink)}
+.send{border:0;border-radius:12px;background:#2b2925;color:#fff8ec;padding:8px 16px;cursor:pointer;font-size:13px;flex:0 0 auto}
+.send:disabled{opacity:.45;cursor:default}
+.hint{text-align:center;font-size:10px;color:#b2a696;margin-top:7px}
+.preview{display:flex;align-items:center;gap:8px;margin:0 0 8px 42px}
+.preview img{width:54px;height:54px;object-fit:cover;border-radius:10px;border:1px solid var(--line)}
+.preview button{border:0;background:#e9ddcd;color:#6f5d4a;border-radius:50%;width:20px;height:20px;cursor:pointer}
+.feed::-webkit-scrollbar{width:8px}.feed::-webkit-scrollbar-thumb{background:#d9cdbd;border-radius:9px}
+@media(max-width:800px){
+  .app{padding:0;gap:0;height:100dvh}
+  .side{display:none}
+  .chat{border-radius:0;border:0}
+  .bubble{max-width:82%}
+  .feed{padding:20px 16px 8px}
+}

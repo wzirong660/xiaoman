@@ -1,0 +1,34 @@
+{
+  "name": "二食堂红烧肉 · 月底紧",
+  "note": "示例感知为模拟/转述数据（source=simulated），不是真实摄像头/嗅觉传感器；用于验证“客观原数据→主观比较→判断”的链路。",
+  "scene": "午饭 · 二食堂二楼 · 12-20 周日 12:10",
+  "time": "2026-12-20T12:10:00+08:00",
+  "raw": [
+    {"sense": "sight", "raw": "不锈钢餐盘里六块红烧肉，深红褐色，表面有油光，块约三厘米见方，旁边一勺米饭、一点青菜；窗口贴着“红烧肉 12 元”", "source": "simulated", "certainty": "observed"},
+    {"sense": "smell", "raw": "热气里有酱味、八角味和一点油味，凑近能闻到甜味", "source": "simulated", "certainty": "observed"},
+    {"sense": "heat", "raw": "餐盘边缘烫手，热气扑脸", "source": "simulated", "certainty": "observed"},
+    {"sense": "taste", "raw": "第一口偏甜，随后咸；肥肉软烂，瘦肉略柴；酱汁浓，能挂住米饭", "source": "simulated", "certainty": "observed"},
+    {"sense": "sound", "raw": "窗口叫号，周围人声吵，隔壁桌在收餐盘", "source": "simulated", "certainty": "observed"},
+    {"sense": "body", "raw": "饿，手冷，胃里空；今天走了一上午", "source": "simulated", "certainty": "observed"},
+    {"sense": "context", "raw": "价格 12 元；这份约 180 克；窗口排队 3 人；饭卡余额 86 元；今天 12-20 周日，离月底还有 11 天；这周还没跟家里打电话", "source": "simulated", "certainty": "fact"}
+  ],
+  "experience": [
+    {"with": "妈妈做的红烧肉（宜昌家里）", "memory": "偏咸鲜、少糖，肥肉炖得久，瘦肉不柴，用砂锅；过年才做一大锅", "source": "记忆，可能有偏差"},
+    {"with": "学校食堂上次的红烧肉", "memory": "10 元，肥肉多、汁稀，吃完口干", "source": "记忆"},
+    {"with": "宜昌口味 / 从小吃", "memory": "家里菜偏咸鲜，太甜会觉得腻", "source": "记忆"},
+    {"with": "这个月的生活费", "memory": "卡里还剩 86 元，要撑到 12-31；一顿 12 元在食堂算中上，平时吃 8–10 元", "source": "事实/预算"},
+    {"with": "今天的自己", "memory": "月底紧，有点闷；上午走了一上午，冷；想省着花，但又真的饿", "source": "此刻状态"}
+  ],
+  "state": {
+    "energy": "低",
+    "emotion": "闷，有点累",
+    "hunger": "饿",
+    "body": "手冷，胃空",
+    "weather": "冬天，风大",
+    "budget": "月底紧，卡里 86 元撑到 31 号",
+    "with_whom": "一个人",
+    "mood_about_food": "想吃点热的、有肉的，但不想超 10 元"
+  },
+  "task": "现在站在窗口前，要不要买这份 12 元的红烧肉？如果买，怎么吃/怎么跟窗口说；如果不买，换什么。",
+  "voice_hint": "她可能对谁说的话（不一定说出口）；不要客服腔，不要综合评分。"
+}

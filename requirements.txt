@@ -1,0 +1,4 @@
+# 运行依赖（Python 3.10+；3.12 为当前验证版本）
+# 核心链路（HTTP API / domain / infrastructure）只用标准库。
+websockets==17.4        # interfaces/qq_adapter.py：OneBot 反向 WS（锁定已验证版本）
+Pillow==13.0.0          # infrastructure/vision.py：识图前压缩。没装也能跑，只是大图不缩

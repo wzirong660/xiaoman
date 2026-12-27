@@ -1,0 +1,27 @@
+{
+ "created": "2026-12-10 22:07:52",
+ "sources": {
+  "naturalconv": {
+   "license": "腾讯自定义：个人非商用，允许研究，限制再分发",
+   "raw_sha256": "0aed101b0f295f87da8d27c3fb4eb62955488b7116c9a9c63c929f65656c195a"
+  }
+ },
+ "files": [
+  {
+   "file": "data/human-chat/naturalconv/dialogues.jsonl",
+   "rows": 826,
+   "sha256": "3112be856c83c050efceae40518c4dbf52b0ae81703f14b6d2e6d23cb86334fb"
+  },
+  {
+   "file": "data/human-chat/naturalconv/quotes.jsonl",
+   "rows": 500,
+   "sha256": "ac86fa6edacc76bb3caaf48b68ee18b67b3bcb39ac5724da4998972b0f1a6c26"
+  },
+  {
+   "file": "data/eval/humanlike-holdout-v1-naturalconv.jsonl",
+   "rows": 174,
+   "sha256": "f7966fee47fd2f0873c63731c032d45fb5c4655d361886bd4ccb27b55bfbf69e"
+  }
+ ],
+ "note": "原数据在本机 data/（gitignored）；本清单只记录 sha256，可提交。DuLeMon 数据许可未确认：不纳入开源清单，不随开源版发布。"
+}

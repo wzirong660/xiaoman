@@ -1,0 +1,4 @@
+# 开发/收口工具（运行时不装也行）
+# 用法：pip install -r requirements-dev.txt
+ruff==0.17.6
+coverage==7.18.0
